@@ -1,12 +1,12 @@
 package com.schoolmarket.xyzshow.util;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.ser.impl.SimpleFilterProvider;
 import lombok.extern.slf4j.Slf4j;
-import org.codehaus.jackson.map.DeserializationConfig;
-import org.codehaus.jackson.map.ObjectMapper;
-import org.codehaus.jackson.map.SerializationConfig;
-import org.codehaus.jackson.map.annotate.JsonSerialize;
-import org.codehaus.jackson.map.ser.impl.SimpleFilterProvider;
-import org.codehaus.jackson.type.TypeReference;
 
 @Slf4j
 public class JsonHelper {
@@ -14,21 +14,21 @@ public class JsonHelper {
     private static ObjectMapper objectMapper = new ObjectMapper();
 
     static {
-        //config
-        objectMapper.disable(DeserializationConfig.Feature.FAIL_ON_UNKNOWN_PROPERTIES);
-        objectMapper.configure(SerializationConfig.Feature.FAIL_ON_EMPTY_BEANS, false);
+        // Configure ObjectMapper
+        objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
         objectMapper.setFilters(new SimpleFilterProvider().setFailOnUnknownId(false));
-        objectMapper.setSerializationInclusion(JsonSerialize.Inclusion.NON_EMPTY);
+        objectMapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
     }
 
     public static <T> String obj2String(T src) {
-        if (src == null){
+        if (src == null) {
             return null;
         }
         try {
             return src instanceof String ? (String) src : objectMapper.writeValueAsString(src);
         } catch (Exception e) {
-            log.warn("parse object to String exception, error:{}", e);
+            log.warn("Parse object to String exception, error: {}", e.getMessage(), e);
             return null;
         }
     }
@@ -38,9 +38,12 @@ public class JsonHelper {
             return null;
         }
         try {
-            return (T) (typeReference.getType().equals(String.class) ? src : objectMapper.readValue(src, typeReference));
+            return typeReference.getType().equals(String.class)
+                    ? (T) src
+                    : objectMapper.readValue(src, typeReference);
         } catch (Exception e) {
-            log.warn("parse String to Object exception, String:{}, TypeReference<T>:{}, error:{}", src, typeReference.getType(), e);
+            log.warn("Parse String to Object exception, String: {}, TypeReference<T>: {}, error: {}",
+                    src, typeReference.getType(), e.getMessage(), e);
             return null;
         }
     }
