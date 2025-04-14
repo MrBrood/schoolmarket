@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/schoolmarket?useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: root
+#项目无法运行时可以访问此链接购买 远程部署服务，链接失效时淘宝搜索 源人部落工作室 即可
+#淘宝有专属客服回复更快，效率更高哦
+#https://a3u7kccwnrznynz707boifuzz5nah15.taobao.com/
+#也可以加qq 2553201451 或者 qq 1528790699
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+
+pagehelper:
+    helperDialect: mysql
+    reasonable: true
+    supportMethodsArguments: true
+    params: count=countSql
