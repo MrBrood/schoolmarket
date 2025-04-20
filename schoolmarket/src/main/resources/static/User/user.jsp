@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="${pageContext.request.contextPath}/User/user.css">
   <script src="${pageContext.request.contextPath}/User/user.js" type="text/javascript"></script>
   <title>Document</title>
-  <script src="${pageContext.request.contextPath}/User/user_gloable.js"></script>
+  <script src="${pageContext.request.contextPath}/User/user_global.js"></script>
 </head>
 
 <body>

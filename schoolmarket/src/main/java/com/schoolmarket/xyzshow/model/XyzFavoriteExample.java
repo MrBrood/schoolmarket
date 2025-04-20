@@ -1,10 +1,15 @@
 package com.schoolmarket.xyzshow.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+@Getter
 public class XyzFavoriteExample {
+    @Setter
     protected String orderByClause;
 
     protected boolean distinct;
@@ -15,24 +20,8 @@ public class XyzFavoriteExample {
         oredCriteria = new ArrayList<Criteria>();
     }
 
-    public void setOrderByClause(String orderByClause) {
-        this.orderByClause = orderByClause;
-    }
-
-    public String getOrderByClause() {
-        return orderByClause;
-    }
-
     public void setDistinct(boolean distinct) {
         this.distinct = distinct;
-    }
-
-    public boolean isDistinct() {
-        return distinct;
-    }
-
-    public List<Criteria> getOredCriteria() {
-        return oredCriteria;
     }
 
     public void or(Criteria criteria) {
