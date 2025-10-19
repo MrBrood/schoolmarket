@@ -72,11 +72,11 @@ public class SmController {
         return "/sm/multiple";
     }
 
-    @RequestMapping(value = {"/single"})
-    public String single(Model model){
+    @RequestMapping(value = {"/personal"})
+    public String personal(Model model){
         List<XyzNeed> list = smService.findNeedByType(1);
         model.addAttribute("list",list);
-        return "/sm/single";
+        return "/sm/personal";
     }
 
     @RequestMapping(value = {"","/index"})

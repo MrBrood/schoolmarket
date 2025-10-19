@@ -16,7 +16,7 @@ $(document).ready(function () {
 
   // 解析出url后，选择性渲染信息
   switch (url_obj.part) {
-    case "single":
+    case "personal":
       $('#single_info').css('display', 'block');
       break;
     case "work":
