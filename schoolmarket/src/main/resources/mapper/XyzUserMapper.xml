@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.schoolmarket.xyzshow.mapper.XyzUserMapper">
-    <resultMap id="BaseResultMap" type="com.schoolmarket.xyzshow.model.XyzUser">
+<mapper namespace="com.schoolmarket.show.mapper.XyzUserMapper">
+    <resultMap id="BaseResultMap" type="com.schoolmarket.show.model.XyzUser">
         <id column="id" property="id" jdbcType="BIGINT"/>
         <result column="username" property="username" jdbcType="VARCHAR"/>
         <result column="password" property="password" jdbcType="VARCHAR"/>
@@ -92,7 +92,7 @@
     is_email_confirmed, is_phone_confirmed, mac, source
     </sql>
     <select id="selectByExample" resultMap="BaseResultMap"
-            parameterType="com.schoolmarket.xyzshow.model.XyzUserExample">
+            parameterType="com.schoolmarket.show.model.XyzUserExample">
         select
         <if test="distinct">
             distinct
@@ -117,13 +117,13 @@
         from xyz_user
         where id = #{id,jdbcType=BIGINT}
     </delete>
-    <delete id="deleteByExample" parameterType="com.schoolmarket.xyzshow.model.XyzUserExample">
+    <delete id="deleteByExample" parameterType="com.schoolmarket.show.model.XyzUserExample">
         delete from xyz_user
         <if test="_parameter != null">
             <include refid="Example_Where_Clause"/>
         </if>
     </delete>
-    <insert id="insert" parameterType="com.schoolmarket.xyzshow.model.XyzUser">
+    <insert id="insert" parameterType="com.schoolmarket.show.model.XyzUser">
         insert into xyz_user (id, username, password,
                               phone, email, created,
                               updated, birthday, nickname,
@@ -141,7 +141,7 @@
                 #{isEmailConfirmed,jdbcType=INTEGER}, #{isPhoneConfirmed,jdbcType=INTEGER}, #{mac,jdbcType=CHAR},
                 #{source,jdbcType=INTEGER})
     </insert>
-    <insert id="insertSelective" parameterType="com.schoolmarket.xyzshow.model.XyzUser">
+    <insert id="insertSelective" parameterType="com.schoolmarket.show.model.XyzUser">
         insert into xyz_user
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -280,7 +280,7 @@
             </if>
         </trim>
     </insert>
-    <select id="countByExample" parameterType="com.schoolmarket.xyzshow.model.XyzUserExample"
+    <select id="countByExample" parameterType="com.schoolmarket.show.model.XyzUserExample"
             resultType="java.lang.Integer">
         select count(*) from xyz_user
         <if test="_parameter != null">
@@ -389,7 +389,7 @@
             <include refid="Update_By_Example_Where_Clause"/>
         </if>
     </update>
-    <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.xyzshow.model.XyzUser">
+    <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.show.model.XyzUser">
         update xyz_user
         <set>
             <if test="username != null">
@@ -458,7 +458,7 @@
         </set>
         where id = #{id,jdbcType=BIGINT}
     </update>
-    <update id="updateByPrimaryKey" parameterType="com.schoolmarket.xyzshow.model.XyzUser">
+    <update id="updateByPrimaryKey" parameterType="com.schoolmarket.show.model.XyzUser">
         update xyz_user
         set username           = #{username,jdbcType=VARCHAR},
             password           = #{password,jdbcType=VARCHAR},

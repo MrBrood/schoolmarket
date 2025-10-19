@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.schoolmarket.xyzshow.mapper.XyzNeedFavMapper" >
-  <resultMap id="BaseResultMap" type="com.schoolmarket.xyzshow.model.XyzNeedFav" >
+<mapper namespace="com.schoolmarket.show.mapper.XyzNeedFavMapper" >
+  <resultMap id="BaseResultMap" type="com.schoolmarket.show.model.XyzNeedFav" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="user_id" property="userId" jdbcType="BIGINT" />
     <result column="need_id" property="needId" jdbcType="BIGINT" />
@@ -68,7 +68,7 @@
   <sql id="Base_Column_List" >
     id, user_id, need_id, need_type
   </sql>
-  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFavExample" >
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.show.model.XyzNeedFavExample" >
     select
     <if test="distinct" >
       distinct
@@ -92,19 +92,19 @@
     delete from xyz_need_fav
     where id = #{id,jdbcType=BIGINT}
   </delete>
-  <delete id="deleteByExample" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFavExample" >
+  <delete id="deleteByExample" parameterType="com.schoolmarket.show.model.XyzNeedFavExample" >
     delete from xyz_need_fav
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFav" >
+  <insert id="insert" parameterType="com.schoolmarket.show.model.XyzNeedFav" >
     insert into xyz_need_fav (id, user_id, need_id,
       need_type)
     values (#{id,jdbcType=BIGINT}, #{userId,jdbcType=BIGINT}, #{needId,jdbcType=BIGINT},
       #{needType,jdbcType=INTEGER})
   </insert>
-  <insert id="insertSelective" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFav" >
+  <insert id="insertSelective" parameterType="com.schoolmarket.show.model.XyzNeedFav" >
     insert into xyz_need_fav
     <trim prefix="(" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -135,7 +135,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFavExample" resultType="java.lang.Integer" >
+  <select id="countByExample" parameterType="com.schoolmarket.show.model.XyzNeedFavExample" resultType="java.lang.Integer" >
     select count(*) from xyz_need_fav
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
@@ -171,7 +171,7 @@
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFav" >
+  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.show.model.XyzNeedFav" >
     update xyz_need_fav
     <set >
       <if test="userId != null" >
@@ -186,7 +186,7 @@
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.xyzshow.model.XyzNeedFav" >
+  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.show.model.XyzNeedFav" >
     update xyz_need_fav
     set user_id = #{userId,jdbcType=BIGINT},
       need_id = #{needId,jdbcType=BIGINT},

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.schoolmarket.xyzshow.mapper.XyzItemMapper" >
-  <resultMap id="BaseResultMap" type="com.schoolmarket.xyzshow.model.XyzItem" >
+<mapper namespace="com.schoolmarket.show.mapper.XyzItemMapper" >
+  <resultMap id="BaseResultMap" type="com.schoolmarket.show.model.XyzItem" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="title" property="title" jdbcType="VARCHAR" />
     <result column="oldprice" property="oldprice" jdbcType="BIGINT" />
@@ -85,7 +85,7 @@
     id, title, oldprice, price, sell_point, photo, num, image, cid, state, created, updated,
     is_bargain, assay, location, contact_way, contact_info, dealway, uid, nick
   </sql>
-  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.xyzshow.model.XyzItemExample" >
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.show.model.XyzItemExample" >
     select
     <if test="distinct" >
       distinct
@@ -109,13 +109,13 @@
     delete from xyz_item
     where id = #{id,jdbcType=BIGINT}
   </delete>
-  <delete id="deleteByExample" parameterType="com.schoolmarket.xyzshow.model.XyzItemExample" >
+  <delete id="deleteByExample" parameterType="com.schoolmarket.show.model.XyzItemExample" >
     delete from xyz_item
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="com.schoolmarket.xyzshow.model.XyzItem" >
+  <insert id="insert" parameterType="com.schoolmarket.show.model.XyzItem" >
     insert into xyz_item (id, title, oldprice,
       price, sell_point, photo,
       num, image, cid, state,
@@ -131,7 +131,7 @@
       #{contactInfo,jdbcType=VARCHAR}, #{dealway,jdbcType=INTEGER}, #{uid,jdbcType=BIGINT},
       #{nick,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.schoolmarket.xyzshow.model.XyzItem" >
+  <insert id="insertSelective" parameterType="com.schoolmarket.show.model.XyzItem" >
     insert into xyz_item
     <trim prefix="(" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -258,7 +258,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.schoolmarket.xyzshow.model.XyzItemExample" resultType="java.lang.Integer" >
+  <select id="countByExample" parameterType="com.schoolmarket.show.model.XyzItemExample" resultType="java.lang.Integer" >
     select count(*) from xyz_item
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
@@ -358,7 +358,7 @@
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.xyzshow.model.XyzItem" >
+  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.show.model.XyzItem" >
     update xyz_item
     <set >
       <if test="title != null" >
@@ -421,7 +421,7 @@
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.xyzshow.model.XyzItem" >
+  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.show.model.XyzItem" >
     update xyz_item
     set title = #{title,jdbcType=VARCHAR},
       oldprice = #{oldprice,jdbcType=BIGINT},

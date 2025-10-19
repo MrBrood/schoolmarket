@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.schoolmarket.xyzshow.mapper.XyzExchangeMapper" >
-  <resultMap id="BaseResultMap" type="com.schoolmarket.xyzshow.model.XyzExchange" >
+<mapper namespace="com.schoolmarket.show.mapper.XyzExchangeMapper" >
+  <resultMap id="BaseResultMap" type="com.schoolmarket.show.model.XyzExchange" >
     <id column="id" property="id" jdbcType="BIGINT" />
     <result column="item_Id" property="itemId" jdbcType="BIGINT" />
     <result column="user_Id" property="userId" jdbcType="BIGINT" />
@@ -71,7 +71,7 @@
   <sql id="Base_Column_List" >
     id, item_Id, user_Id, "name", contact_way, contact_info, "create"
   </sql>
-  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.xyzshow.model.XyzExchangeExample" >
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.schoolmarket.show.model.XyzExchangeExample" >
     select
     <if test="distinct" >
       distinct
@@ -95,13 +95,13 @@
     delete from xyz_exchange
     where id = #{id,jdbcType=BIGINT}
   </delete>
-  <delete id="deleteByExample" parameterType="com.schoolmarket.xyzshow.model.XyzExchangeExample" >
+  <delete id="deleteByExample" parameterType="com.schoolmarket.show.model.XyzExchangeExample" >
     delete from xyz_exchange
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="com.schoolmarket.xyzshow.model.XyzExchange" >
+  <insert id="insert" parameterType="com.schoolmarket.show.model.XyzExchange" >
     insert into xyz_exchange (id, item_Id, user_Id,
       "name", contact_way, contact_info,
       "create")
@@ -109,7 +109,7 @@
       #{name,jdbcType=VARCHAR}, #{contactWay,jdbcType=INTEGER}, #{contactInfo,jdbcType=VARCHAR},
       #{create,jdbcType=TIMESTAMP})
   </insert>
-  <insert id="insertSelective" parameterType="com.schoolmarket.xyzshow.model.XyzExchange" >
+  <insert id="insertSelective" parameterType="com.schoolmarket.show.model.XyzExchange" >
     insert into xyz_exchange
     <trim prefix="(" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -158,7 +158,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.schoolmarket.xyzshow.model.XyzExchangeExample" resultType="java.lang.Integer" >
+  <select id="countByExample" parameterType="com.schoolmarket.show.model.XyzExchangeExample" resultType="java.lang.Integer" >
     select count(*) from xyz_exchange
     <if test="_parameter != null" >
       <include refid="Example_Where_Clause" />
@@ -206,7 +206,7 @@
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.xyzshow.model.XyzExchange" >
+  <update id="updateByPrimaryKeySelective" parameterType="com.schoolmarket.show.model.XyzExchange" >
     update xyz_exchange
     <set >
       <if test="itemId != null" >
@@ -230,7 +230,7 @@
     </set>
     where id = #{id,jdbcType=BIGINT}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.xyzshow.model.XyzExchange" >
+  <update id="updateByPrimaryKey" parameterType="com.schoolmarket.show.model.XyzExchange" >
     update xyz_exchange
     set item_Id = #{itemId,jdbcType=BIGINT},
       user_Id = #{userId,jdbcType=BIGINT},
